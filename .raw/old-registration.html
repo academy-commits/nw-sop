@@ -1,0 +1,341 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>:root{color-scheme:light;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0;font-size:14px;font-family:system-ui,sans-serif}img{max-width:100%}[hidden]{display:none!important}</style>
+</head>
+<body>
+<title>Business AI Class Operations SOP</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@600;700;800&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@500&family=Noto+Sans+SC:wght@400;500;700&display=swap">
+<style>
+/* Layout: one centred vertical flow, grouped into 4 numbered phases; payment branches split into 3 side-by-side lanes and merge back. */
+:root{
+  --bg:#f5f7fa; --surface:#ffffff; --ink:#14213a; --muted:#5b6679; --line:#cfd6e2; --soft:#e9edf3;
+  --accent:#1f5fd1;
+  --direct:#0f8a74; --direct-bg:#e4f5f1;
+  --card:#b9740c; --card-bg:#fcf1de;
+  --hrdf:#b3406b; --hrdf-bg:#fbe8ef;
+  --sys:#1f5fd1; --sys-bg:#e6efff;
+  --f-display:"Manrope","Noto Sans SC",system-ui,sans-serif;
+  --f-body:"IBM Plex Sans","Noto Sans SC",system-ui,sans-serif;
+  --f-mono:"IBM Plex Mono",ui-monospace,Consolas,monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#0f1522; --surface:#172033; --ink:#e6ebf4; --muted:#9aa6ba; --line:#2f3b52; --soft:#1d2840;
+  --accent:#7aa7ff;
+  --direct:#4fd1b5; --direct-bg:#12312d; --card:#f0b454; --card-bg:#3a2c14; --hrdf:#f08bb0; --hrdf-bg:#3b1d2a;
+  --sys:#7aa7ff; --sys-bg:#1a2b4d; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0f1522; --surface:#172033; --ink:#e6ebf4; --muted:#9aa6ba; --line:#2f3b52; --soft:#1d2840;
+  --accent:#7aa7ff;
+  --direct:#4fd1b5; --direct-bg:#12312d; --card:#f0b454; --card-bg:#3a2c14; --hrdf:#f08bb0; --hrdf-bg:#3b1d2a;
+  --sys:#7aa7ff; --sys-bg:#1a2b4d; color-scheme:dark}
+
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:15px;line-height:1.5;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:32px 56px}
+.wrap{max-width:940px;margin:0 auto;display:flex;flex-direction:column;gap:28px}
+h1,h2,h3{font-family:var(--f-display);margin:0;text-wrap:balance}
+.lang-zh [data-en]{}
+button{font:inherit;color:inherit}
+button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+
+/* header */
+header{display:flex;flex-direction:column;gap:14px}
+.top{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;flex-wrap:wrap}
+.eyebrow{font-family:var(--f-mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--accent)}
+h1{font-size:clamp(26px,4vw,36px);line-height:1.15;font-weight:800}
+.sub{color:var(--muted);max-width:62ch;margin:0}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:999px;padding:3px;background:var(--surface)}
+.seg button{border:0;background:none;padding:6px 14px;border-radius:999px;cursor:pointer;font-size:13px;font-weight:500;color:var(--muted)}
+.seg button[aria-pressed="true"]{background:var(--ink);color:var(--bg)}
+
+.controls{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.controls .lbl{font-size:13px;color:var(--muted);font-weight:500}
+.paths{display:flex;flex-wrap:wrap;gap:6px}
+.paths button{border:1px solid var(--line);background:var(--bg);border-radius:999px;padding:5px 12px;font-size:13px;cursor:pointer;display:inline-flex;align-items:center;gap:6px}
+.paths button[aria-pressed="true"]{border-color:var(--ink);background:var(--ink);color:var(--bg)}
+.dot{width:9px;height:9px;border-radius:50%;display:inline-block;flex:none}
+.d-direct{background:var(--direct)} .d-card{background:var(--card)} .d-hrdf{background:var(--hrdf)} .d-sys{background:var(--sys)}
+.legend{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:12.5px;color:var(--muted);margin-left:auto}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+
+/* phases */
+.phase{display:grid;grid-template-columns:150px 1fr;gap:20px;align-items:start}
+.phase-head{position:sticky;top:calc(env(safe-area-inset-top,0px) + 12px);display:flex;flex-direction:column;gap:4px;padding-top:6px}
+.phase-num{font-family:var(--f-mono);font-size:12px;color:var(--accent);letter-spacing:.06em}
+.phase-head h2{font-size:17px;font-weight:700;line-height:1.25}
+.phase-head p{margin:0;font-size:12.5px;color:var(--muted)}
+.flow{display:flex;flex-direction:column;align-items:center;min-width:0}
+
+/* nodes */
+.node{width:min(100%,360px);background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:12px 16px;text-align:center;display:flex;flex-direction:column;gap:4px;align-items:center;transition:opacity .2s}
+.node h3{font-size:15px;font-weight:700;line-height:1.3}
+.node p{margin:0;font-size:13px;color:var(--muted)}
+.node.start{background:var(--ink);border-color:var(--ink)} .node.start h3{color:var(--bg)} .node.start p{color:var(--bg);opacity:.75}
+.node.end{border:2px solid var(--ink)}
+.node.sys{background:var(--sys-bg);border-color:color-mix(in srgb,var(--sys) 40%,transparent)}
+.node.decision{border-style:dashed;border-width:1.5px;border-color:var(--muted)}
+.node.decision h3::before{content:"?";display:inline-grid;place-items:center;width:20px;height:20px;border-radius:6px;background:var(--soft);font-size:12px;margin-right:8px;vertical-align:2px;font-family:var(--f-mono)}
+.who{display:flex;flex-wrap:wrap;gap:4px;justify-content:center;margin-top:2px}
+.chip{font-family:var(--f-mono);font-size:10.5px;letter-spacing:.05em;text-transform:uppercase;padding:2px 7px;border-radius:5px;background:var(--soft);color:var(--muted)}
+.chip.sys{background:var(--sys-bg);color:var(--sys)}
+.warn{margin-top:6px;font-size:12px;color:var(--hrdf);background:var(--hrdf-bg);border-radius:6px;padding:4px 8px}
+
+.arrow{width:2px;height:26px;background:var(--line);position:relative;flex:none}
+.arrow::after{content:"";position:absolute;left:50%;bottom:-1px;transform:translateX(-50%);border:5px solid transparent;border-top:6px solid var(--line);border-bottom:0}
+.arrow.short{height:18px}
+
+/* branches */
+.branch{width:100%;position:relative;display:grid;gap:14px;padding-top:22px}
+.branch.three{grid-template-columns:repeat(3,minmax(0,1fr))}
+.branch.two{grid-template-columns:repeat(2,minmax(0,1fr));max-width:640px}
+.branch::before{content:"";position:absolute;top:0;height:2px;background:var(--line);left:calc(100%/6);right:calc(100%/6)}
+.branch.two::before{left:25%;right:25%}
+.merge{width:100%;position:relative;height:22px}
+.merge::before{content:"";position:absolute;bottom:0;height:2px;background:var(--line);left:calc(100%/6);right:calc(100%/6)}
+.merge.two{max-width:640px}.merge.two::before{left:25%;right:25%}
+.lane{display:flex;flex-direction:column;align-items:center;position:relative;min-width:0;border-radius:14px;padding:0 8px 12px;transition:opacity .2s}
+.lane::before{content:"";width:2px;height:22px;background:var(--line);position:absolute;top:-22px;left:50%;transform:translateX(-50%)}
+.lane::after{content:"";width:2px;flex:1;min-height:10px;background:var(--line);margin-top:0}
+.tag{font-family:var(--f-mono);font-size:11.5px;letter-spacing:.04em;padding:4px 10px;border-radius:999px;font-weight:500;display:inline-flex;align-items:center;gap:6px;margin-bottom:0}
+.lane .node{width:100%}
+.lane.direct .tag{background:var(--direct-bg);color:var(--direct)} .lane.direct .node{border-top:3px solid var(--direct)}
+.lane.card .tag{background:var(--card-bg);color:var(--card)} .lane.card .node{border-top:3px solid var(--card)}
+.lane.hrdf .tag{background:var(--hrdf-bg);color:var(--hrdf)} .lane.hrdf .node{border-top:3px solid var(--hrdf)}
+.lane.yes .tag,.lane.no .tag{background:var(--soft);color:var(--ink)}
+.substeps{display:flex;flex-direction:column;gap:0;align-items:stretch;width:100%;text-align:left;margin-top:6px;border-top:1px solid var(--line);padding-top:8px}
+.substeps li{list-style:none;font-size:12.5px;color:var(--muted);display:grid;grid-template-columns:18px 1fr;gap:4px;padding:2px 0}
+.substeps li b{font-family:var(--f-mono);font-weight:500;color:var(--ink);font-size:11.5px}
+.options{width:100%;display:flex;flex-direction:column;gap:6px;margin-top:8px}
+.opt{background:var(--hrdf-bg);border-radius:8px;padding:8px 10px;text-align:left;font-size:12.5px}
+.opt strong{display:block;font-family:var(--f-display);font-size:13px;color:var(--hrdf)}
+.opt span{color:var(--ink)}
+
+/* path filter dimming */
+[data-path="direct"] .lane.card,[data-path="direct"] .lane.hrdf,
+[data-path="card"] .lane.direct,[data-path="card"] .lane.hrdf,
+[data-path="hrdf"] .lane.direct,[data-path="hrdf"] .lane.card{opacity:.22}
+[data-path="direct"] .only-hrdf,[data-path="card"] .only-hrdf{display:none}
+
+.note{display:grid;grid-template-columns:auto 1fr;gap:12px;background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--hrdf);border-radius:10px;padding:14px 16px}
+.note b{font-family:var(--f-display)}
+.note p{margin:4px 0 0;color:var(--muted);font-size:13.5px}
+.note ul{margin:6px 0 0;padding-left:18px;color:var(--muted);font-size:13.5px}
+footer{color:var(--muted);font-size:12.5px;text-align:center}
+
+@media (max-width:720px){
+  .phase{grid-template-columns:1fr;gap:12px}
+  .phase-head{position:static;flex-direction:row;flex-wrap:wrap;align-items:baseline;gap:4px 10px;border-bottom:1px solid var(--line);padding-bottom:8px}
+  .phase-head p{width:100%}
+  .branch.three,.branch.two{grid-template-columns:1fr;gap:10px;padding-top:0}
+  .branch::before,.merge::before,.lane::before{display:none}
+  .merge{height:0}
+  .lane{border:1px dashed var(--line);padding:10px}
+  .lane::after{display:none}
+  .lane .arrow{display:none}
+  .lane .tag{margin-bottom:8px}
+  .legend{margin-left:0}
+}
+@media (prefers-reduced-motion:reduce){.node,.lane{transition:none}}
+</style>
+
+<div class="wrap" id="app" data-path="all">
+  <header>
+    <div class="top">
+      <div style="display:flex;flex-direction:column;gap:6px;min-width:0">
+        <span class="eyebrow" data-en="NW Company · Business AI · Standard Operating Procedure" data-zh="NW Company · Business AI · 标准作业流程">NW Company · Business AI · Standard Operating Procedure</span>
+        <h1 data-en="Business AI Registration &amp; Class Operations" data-zh="Business AI 报名与开课流程">Business AI Registration &amp; Class Operations</h1>
+        <p class="sub" data-en="From the client's registration to payment, class preparation and case completion. Follow the steps top to bottom; pick the client's payment type to see only their path." data-zh="从客户报名、付款、准备上课，到结案。由上往下照着做；选客户的付款方式，就只看那一条路。">From the client's registration to payment, class preparation and case completion. Follow the steps top to bottom; pick the client's payment type to see only their path.</p>
+      </div>
+      <div class="seg" role="group" aria-label="Language">
+        <button type="button" id="lang-en" aria-pressed="true">English</button>
+        <button type="button" id="lang-zh" aria-pressed="false">中文</button>
+      </div>
+    </div>
+    <div class="controls">
+      <span class="lbl" data-en="Show path" data-zh="显示路线">Show path</span>
+      <div class="paths" role="group" aria-label="Payment path">
+        <button type="button" id="p-all" data-p="all" aria-pressed="true"><span data-en="All" data-zh="全部">All</span></button>
+        <button type="button" id="p-direct" data-p="direct" aria-pressed="false"><span class="dot d-direct"></span><span data-en="Direct Pay" data-zh="直接付款">Direct Pay</span></button>
+        <button type="button" id="p-card" data-p="card" aria-pressed="false"><span class="dot d-card"></span><span data-en="Credit Card Instalment" data-zh="信用卡分期">Credit Card Instalment</span></button>
+        <button type="button" id="p-hrdf" data-p="hrdf" aria-pressed="false"><span class="dot d-hrdf"></span><span data-en="HRDF Claim" data-zh="HRDF 申领">HRDF Claim</span></button>
+      </div>
+      <div class="legend">
+        <span><span class="dot d-sys"></span><span data-en="Done by the system" data-zh="系统自动完成">Done by the system</span></span>
+        <span><span class="chip">BD</span><span class="chip">Admin</span><span class="chip">Client</span> <span data-en="who does it" data-zh="谁负责">who does it</span></span>
+      </div>
+    </div>
+  </header>
+
+  <!-- PHASE 1 -->
+  <section class="phase" aria-labelledby="ph1">
+    <div class="phase-head"><span class="phase-num">PHASE 01</span><h2 id="ph1" data-en="Registration &amp; payment" data-zh="报名与付款">Registration &amp; payment</h2><p data-en="Steps 1–4" data-zh="第 1–4 步">Steps 1–4</p></div>
+    <div class="flow">
+      <div class="node start"><h3 data-en="1 · Client Registration Form" data-zh="1 · 客户填写报名表">1 · Client Registration Form</h3><p data-en="Client fills in the form" data-zh="客户填写报名资料">Client fills in the form</p></div>
+      <div class="arrow"></div>
+      <div class="node sys"><h3 data-en="2 · New Case Created" data-zh="2 · 自动建立新案件">2 · New Case Created</h3><p data-en="In the Business AI Portal" data-zh="在 Business AI Portal 里">In the Business AI Portal</p><div class="who"><span class="chip sys" data-en="System" data-zh="系统">System</span></div></div>
+      <div class="arrow"></div>
+      <div class="node decision"><h3 data-en="3 · Payment Type" data-zh="3 · 付款方式">3 · Payment Type</h3><p data-en="Which way will the client pay?" data-zh="客户用哪种方式付款？">Which way will the client pay?</p></div>
+      <div class="arrow short"></div>
+
+      <div class="branch three">
+        <div class="lane direct">
+          <span class="tag"><span class="dot d-direct"></span><span data-en="Direct Pay" data-zh="直接付款">Direct Pay</span></span>
+          <div class="arrow short"></div>
+          <div class="node"><h3 data-en="4A · Auto-generate PI" data-zh="4A · 自动生成 PI">4A · Auto-generate PI</h3>
+            <ul class="substeps">
+              <li><b>1</b><span data-en="System generates the Proforma Invoice" data-zh="系统生成 Proforma Invoice">System generates the Proforma Invoice</span></li>
+              <li><b>2</b><span data-en="Client pays and uploads the bank slip" data-zh="客户付款并上传银行收据">Client pays and uploads the bank slip</span></li>
+            </ul>
+            <div class="who"><span class="chip sys" data-en="System" data-zh="系统">System</span><span class="chip" data-en="Client" data-zh="客户">Client</span></div>
+          </div>
+        </div>
+        <div class="lane card">
+          <span class="tag"><span class="dot d-card"></span><span data-en="Credit Card Instalment" data-zh="信用卡分期">Credit Card Instalment</span></span>
+          <div class="arrow short"></div>
+          <div class="node"><h3 data-en="4B · Auto-generate PI" data-zh="4B · 自动生成 PI">4B · Auto-generate PI</h3>
+            <ul class="substeps">
+              <li><b>1</b><span data-en="System generates the Proforma Invoice" data-zh="系统生成 Proforma Invoice">System generates the Proforma Invoice</span></li>
+              <li><b>2</b><span data-en="Client signs and stamps the PI" data-zh="客户在 PI 上签名盖章">Client signs and stamps the PI</span></li>
+            </ul>
+            <div class="who"><span class="chip sys" data-en="System" data-zh="系统">System</span><span class="chip" data-en="Client" data-zh="客户">Client</span></div>
+          </div>
+        </div>
+        <div class="lane hrdf">
+          <span class="tag"><span class="dot d-hrdf"></span><span data-en="HRDF Claim" data-zh="HRDF 申领">HRDF Claim</span></span>
+          <div class="arrow short"></div>
+          <div class="node"><h3 data-en="4C · BD selects Option A / B / C" data-zh="4C · BD 选 Option A / B / C">4C · BD selects Option A / B / C</h3>
+            <p data-en="Admin then handles the HRDF application" data-zh="之后由 Admin 处理 HRDF 申请">Admin then handles the HRDF application</p>
+            <div class="options">
+              <div class="opt"><strong>Option A</strong><span data-en="Additional name and IC for claim purpose only · Not attending" data-zh="只为申领加名字和 IC · 不来上课">Additional name and IC for claim purpose only · Not attending</span></div>
+              <div class="opt"><strong>Option B</strong><span data-en="Trainee RM500 · Meal RM200 · Training Material RM56" data-zh="学员 RM500 · 餐费 RM200 · 教材 RM56">Trainee RM500 · Meal RM200 · Training Material RM56</span></div>
+              <div class="opt"><strong>Option C</strong><span data-en="Actual training 2 days · HRDF submission 2.5 days" data-zh="实际上课 2 天 · HRDF 申报 2.5 天">Actual training 2 days · HRDF submission 2.5 days</span></div>
+            </div>
+            <div class="who"><span class="chip">BD</span><span class="chip">Admin</span></div>
+          </div>
+        </div>
+      </div>
+      <div class="merge"></div>
+    </div>
+  </section>
+
+  <!-- PHASE 2 -->
+  <section class="phase" aria-labelledby="ph2">
+    <div class="phase-head"><span class="phase-num">PHASE 02</span><h2 id="ph2" data-en="Confirm &amp; schedule" data-zh="确认与排课">Confirm &amp; schedule</h2><p data-en="Steps 5–6" data-zh="第 5–6 步">Steps 5–6</p></div>
+    <div class="flow">
+      <div class="node"><h3 data-en="5 · Registration Confirmed" data-zh="5 · 报名确认">5 · Registration Confirmed</h3></div>
+      <div class="arrow"></div>
+      <div class="node decision"><h3 data-en="6 · First client registered for this training session?" data-zh="6 · 是这一班第一个报名的客户吗？">6 · First client registered for this training session?</h3></div>
+      <div class="arrow short"></div>
+      <div class="branch two">
+        <div class="lane yes">
+          <span class="tag" data-en="Yes" data-zh="是">Yes</span>
+          <div class="arrow short"></div>
+          <div class="node sys"><h3 data-en="Automatically create a Google Calendar event" data-zh="自动建立 Google Calendar 活动">Automatically create a Google Calendar event</h3><div class="who"><span class="chip sys" data-en="System" data-zh="系统">System</span></div></div>
+        </div>
+        <div class="lane no">
+          <span class="tag" data-en="No" data-zh="不是">No</span>
+          <div class="arrow short"></div>
+          <div class="node sys"><h3 data-en="Add client to the existing session" data-zh="把客户加进已有的那一班">Add client to the existing session</h3><p data-en="No duplicate calendar event" data-zh="不会重复建日历活动">No duplicate calendar event</p></div>
+        </div>
+      </div>
+      <div class="merge two"></div>
+    </div>
+  </section>
+
+  <!-- PHASE 3 -->
+  <section class="phase" aria-labelledby="ph3">
+    <div class="phase-head"><span class="phase-num">PHASE 03</span><h2 id="ph3" data-en="Class operations" data-zh="上课安排">Class operations</h2><p data-en="Steps 7–10" data-zh="第 7–10 步">Steps 7–10</p></div>
+    <div class="flow">
+      <div class="node"><h3 data-en="7 · Group companies &amp; participants" data-zh="7 · 把公司和学员分组">7 · Group companies &amp; participants</h3><p data-en="Under the same training session" data-zh="归在同一班上课">Under the same training session</p></div>
+      <div class="arrow"></div>
+      <div class="node"><h3 data-en="8 · Assign Admin &amp; prepare class tasks" data-zh="8 · 指派 Admin，准备上课工作">8 · Assign Admin &amp; prepare class tasks</h3><p data-en="Attendance list, name tags, invitations, pre-class survey" data-zh="出席名单、名牌、邀请函、课前问卷">Attendance list, name tags, invitations, pre-class survey</p>
+        <div class="warn only-hrdf" data-en="HRDF Option A: skip these for not-attending names" data-zh="HRDF Option A：不来上课的名字不用准备">HRDF Option A: skip these for not-attending names</div></div>
+      <div class="arrow"></div>
+      <div class="node"><h3 data-en="9 · Training Day" data-zh="9 · 上课日">9 · Training Day</h3></div>
+      <div class="arrow"></div>
+      <div class="node"><h3 data-en="10 · Feedback Form" data-zh="10 · 填写反馈表">10 · Feedback Form</h3><p data-en="Required for all actual attendees" data-zh="所有真正来上课的学员都要填">Required for all actual attendees</p>
+        <div class="warn only-hrdf" data-en="HRDF Option A names do not fill this in" data-zh="HRDF Option A 的名字不用填">HRDF Option A names do not fill this in</div></div>
+      <div class="arrow short"></div>
+    </div>
+  </section>
+
+  <!-- PHASE 4 -->
+  <section class="phase" aria-labelledby="ph4">
+    <div class="phase-head"><span class="phase-num">PHASE 04</span><h2 id="ph4" data-en="Post-class &amp; close" data-zh="课后与结案">Post-class &amp; close</h2><p data-en="Steps 11–13" data-zh="第 11–13 步">Steps 11–13</p></div>
+    <div class="flow">
+      <div class="node decision"><h3 data-en="11 · Post-class process" data-zh="11 · 课后处理">11 · Post-class process</h3><p data-en="Follow the client's payment type" data-zh="照客户的付款方式走">Follow the client's payment type</p></div>
+      <div class="arrow short"></div>
+      <div class="branch three">
+        <div class="lane direct">
+          <span class="tag"><span class="dot d-direct"></span><span data-en="Direct Pay" data-zh="直接付款">Direct Pay</span></span>
+          <div class="arrow short"></div>
+          <div class="node"><h3 data-en="Confirm payment &amp; invoice" data-zh="确认收款，开发票">Confirm payment &amp; invoice</h3></div>
+        </div>
+        <div class="lane card">
+          <span class="tag"><span class="dot d-card"></span><span data-en="Credit Card Instalment" data-zh="信用卡分期">Credit Card Instalment</span></span>
+          <div class="arrow short"></div>
+          <div class="node"><h3 data-en="Process card instalment" data-zh="处理信用卡分期">Process card instalment</h3><p data-en="Generate invoice" data-zh="开发票">Generate invoice</p></div>
+        </div>
+        <div class="lane hrdf">
+          <span class="tag"><span class="dot d-hrdf"></span><span data-en="HRDF Claim" data-zh="HRDF 申领">HRDF Claim</span></span>
+          <div class="arrow short"></div>
+          <div class="node"><h3 data-en="Admin submits HRDF claim" data-zh="Admin 提交 HRDF 申领">Admin submits HRDF claim</h3><p data-en="Track the claim payment" data-zh="跟进申领款项">Track the claim payment</p><div class="who"><span class="chip">Admin</span></div></div>
+        </div>
+      </div>
+      <div class="merge"></div>
+      <div class="arrow short"></div>
+      <div class="node"><h3 data-en="12 · Update Business AI Portal &amp; Billing Portal" data-zh="12 · 更新 Business AI Portal 和 Billing Portal">12 · Update Business AI Portal &amp; Billing Portal</h3></div>
+      <div class="arrow"></div>
+      <div class="node end"><h3 data-en="13 · Case Completed ✓" data-zh="13 · 结案 ✓">13 · Case Completed ✓</h3></div>
+    </div>
+  </section>
+
+  <div class="note only-hrdf">
+    <span class="dot d-hrdf" style="margin-top:6px"></span>
+    <div>
+      <b data-en="HRDF claim purpose, not attending (Option A)" data-zh="只为 HRDF 申领、不来上课（Option A）">HRDF claim purpose, not attending (Option A)</b>
+      <p data-en="These names are added for the claim only. Do not prepare any of the following for them:" data-zh="这些名字只是为了申领而加的。以下都不用为他们准备：">These names are added for the claim only. Do not prepare any of the following for them:</p>
+      <ul>
+        <li data-en="Attendance list" data-zh="出席名单">Attendance list</li>
+        <li data-en="Name tag" data-zh="名牌">Name tag</li>
+        <li data-en="Invitation" data-zh="邀请函">Invitation</li>
+        <li data-en="Pre-class survey" data-zh="课前问卷">Pre-class survey</li>
+        <li data-en="Feedback Form" data-zh="反馈表">Feedback Form</li>
+      </ul>
+    </div>
+  </div>
+
+  <footer data-en="Internal SOP · NW Company Business AI" data-zh="内部 SOP · NW Company Business AI">Internal SOP · NW Company Business AI</footer>
+</div>
+
+<script>
+(function(){
+  var app=document.getElementById('app');
+  function setLang(l){
+    document.documentElement.lang = l==='zh' ? 'zh-Hans' : 'en';
+    document.querySelectorAll('[data-en]').forEach(function(el){ el.innerHTML = el.getAttribute(l==='zh'?'data-zh':'data-en'); });
+    document.getElementById('lang-en').setAttribute('aria-pressed', l==='en');
+    document.getElementById('lang-zh').setAttribute('aria-pressed', l==='zh');
+    try{ localStorage.setItem('sop-lang', l); }catch(e){}
+  }
+  function setPath(p){
+    app.setAttribute('data-path', p);
+    document.querySelectorAll('.paths button').forEach(function(b){ b.setAttribute('aria-pressed', b.getAttribute('data-p')===p); });
+  }
+  document.getElementById('lang-en').onclick=function(){setLang('en')};
+  document.getElementById('lang-zh').onclick=function(){setLang('zh')};
+  document.querySelectorAll('.paths button').forEach(function(b){ b.onclick=function(){ setPath(b.getAttribute('data-p')); }; });
+  var saved=null; try{ saved=localStorage.getItem('sop-lang'); }catch(e){}
+  if(saved==='zh') setLang('zh');
+})();
+</script>
+
+</body>
+
+</html>

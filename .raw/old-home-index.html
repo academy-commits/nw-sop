@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>NW Company SOPs</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@700;800&family=IBM+Plex+Sans:wght@400;500&family=IBM+Plex+Mono:wght@500&display=swap">
+<style>
+:root{--bg:#f5f7fa;--surface:#fff;--ink:#14213a;--muted:#5b6679;--line:#cfd6e2;--accent:#1f5fd1;color-scheme:light}
+@media (prefers-color-scheme:dark){:root{--bg:#0f1522;--surface:#172033;--ink:#e6ebf4;--muted:#9aa6ba;--line:#2f3b52;--accent:#7aa7ff;color-scheme:dark}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 "IBM Plex Sans",system-ui,sans-serif;padding:48px max(16px,env(safe-area-inset-left,0px))}
+main{max-width:720px;margin:0 auto;display:flex;flex-direction:column;gap:20px}
+.eyebrow{font-family:"IBM Plex Mono",monospace;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--accent)}
+h1{font-family:Manrope,system-ui,sans-serif;font-size:32px;margin:0}
+p{margin:0;color:var(--muted)}
+.list{display:grid;gap:12px}
+a.card{display:flex;justify-content:space-between;align-items:center;gap:16px;text-decoration:none;color:inherit;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:16px 18px}
+a.card:hover{border-color:var(--accent)}
+a.card:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+a.card b{font-family:Manrope,system-ui,sans-serif;font-size:17px;display:block}
+a.card span.go{color:var(--accent);font-size:20px;flex:none}
+</style>
+</head>
+<body>
+<main>
+  <span class="eyebrow">NW Company · Business AI</span>
+  <h1>Standard Operating Procedures</h1>
+  <p>Choose the SOP you need.</p>
+  <div class="list">
+    <a class="card" href="/public-class"><div><b>Public Class SOP</b><p>From checking the portal 7–8 days before class to packing up after Day 2</p></div><span class="go">→</span></a>
+    <a class="card" href="/registration"><div><b>Registration &amp; Class Operations SOP</b><p>Client registration, payment (Direct Pay / Credit Card / HRDF), class and case completion</p></div><span class="go">→</span></a>
+  </div>
+</main>
+</body>
+</html>

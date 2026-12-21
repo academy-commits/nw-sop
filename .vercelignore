@@ -1,0 +1,5 @@
+.env*
+.gitignore
+.preview-server.js
+.raw
+img/.keep

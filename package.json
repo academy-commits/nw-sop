@@ -1,0 +1,12 @@
+{
+  "name": "nw-sop",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Public Class SOP (static page + tiny Node server for Railway)",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

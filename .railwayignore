@@ -1,0 +1,5 @@
+.env*
+.raw
+.vercel
+.preview-server.js
+img/.keep
